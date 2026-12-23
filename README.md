@@ -70,7 +70,7 @@ demo1-jhc-x/
      -> Linear(256, 15)
      -> logits [B, 15]
    ```
-   分类头参数量：$768 \times 256 + 256 + 256 \times 15 + 15 = 200{,}719$。
+   分类头参数量：`768 × 256 + 256 + 256 × 15 + 15 = 200,719`。
 
 2. **Linear 分类头（对照 `LinearClassifier`，`work/experiment/linear_model.py`）**
    ```text
@@ -79,7 +79,7 @@ demo1-jhc-x/
      -> Linear(768, 15)
      -> logits [B, 15]
    ```
-   分类头参数量：$768 \times 15 + 15 = 11{,}535$（比 FFN 减少约 **94.3%** 的分类头参数，在小样本微调场景下更不易过拟合，尤其对小类别更友好）。
+   分类头参数量：`768 × 15 + 15 = 11,535`（比 FFN 减少约 **94.3%** 的分类头参数，在小样本微调场景下更不易过拟合，尤其对小类别更友好）。
 
 ---
 
@@ -162,18 +162,18 @@ demo1-jhc-x/
 
 固定超参数 `lr=1e-5`、`batch_size=32`、`dropout=0.3`、`epochs=12`，排除已参与选参的 `seed=42`，使用 **10 个全新随机种子（`seed 0–9`）** 成对训练 `Linear` 与 `FFN`（同一种子下数据打乱顺序完全一致，SwanLab 分组 `MS_20261223_142250`，共 20 组运行）：
 
-| Seed | Linear Best Ep | Linear Val Acc | Linear Test Loss | Linear Test Acc | FFN Best Ep | FFN Val Acc | FFN Test Loss | FFN Test Acc | 差值 (L - F) | SwanLab (L / F) |
-| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| 0 | 10 | 83.60% | 0.6514 | 83.65% (890) | 5 | 82.60% | 0.7934 | 82.14% (874) | **+1.50 pp** | [tskfz6oo](https://swanlab.cn/@jhckevin/news-title-classification/runs/tskfz6oo/chart) / [665f8zv1](https://swanlab.cn/@jhckevin/news-title-classification/runs/665f8zv1/chart) |
-| 1 | 5 | 83.30% | 0.6288 | 83.18% (885) | 7 | 82.30% | 0.7679 | 82.24% (875) | **+0.94 pp** | [546klcoe](https://swanlab.cn/@jhckevin/news-title-classification/runs/546klcoe/chart) / [32d3p2r2](https://swanlab.cn/@jhckevin/news-title-classification/runs/32d3p2r2/chart) |
-| 2 | 5 | 83.10% | 0.6492 | 83.55% (889) | 10 | 82.70% | 0.7300 | 82.99% (883) | **+0.56 pp** | [ljqv3c7v](https://swanlab.cn/@jhckevin/news-title-classification/runs/ljqv3c7v/chart) / [2n6adxvb](https://swanlab.cn/@jhckevin/news-title-classification/runs/2n6adxvb/chart) |
-| 3 | 9 | 82.90% | 0.6619 | 83.08% (884) | 9 | 81.70% | 0.7565 | 81.58% (868) | **+1.50 pp** | [z5bmj3ym](https://swanlab.cn/@jhckevin/news-title-classification/runs/z5bmj3ym/chart) / [lvwaoe6i](https://swanlab.cn/@jhckevin/news-title-classification/runs/lvwaoe6i/chart) |
-| 4 | 11 | 83.00% | 0.6633 | 83.27% (886) | 6 | 81.70% | 0.7617 | 81.86% (871) | **+1.41 pp** | [666nk736](https://swanlab.cn/@jhckevin/news-title-classification/runs/666nk736/chart) / [h0r50zq0](https://swanlab.cn/@jhckevin/news-title-classification/runs/h0r50zq0/chart) |
-| 5 | 8 | 83.00% | 0.6370 | 83.18% (885) | 8 | 82.10% | 0.7262 | 81.95% (872) | **+1.22 pp** | [qeth52v5](https://swanlab.cn/@jhckevin/news-title-classification/runs/qeth52v5/chart) / [owui9mkx](https://swanlab.cn/@jhckevin/news-title-classification/runs/owui9mkx/chart) |
-| 6 | 11 | 83.20% | 0.6510 | 83.74% (891) | 12 | 81.70% | 0.7102 | 82.42% (877) | **+1.32 pp** | [xcu57uso](https://swanlab.cn/@jhckevin/news-title-classification/runs/xcu57uso/chart) / [8lchfwno](https://swanlab.cn/@jhckevin/news-title-classification/runs/8lchfwno/chart) |
-| 7 | 10 | 84.20% | 0.6585 | 83.74% (891) | 7 | 82.60% | 0.7397 | 82.24% (875) | **+1.50 pp** | [mi7cto2o](https://swanlab.cn/@jhckevin/news-title-classification/runs/mi7cto2o/chart) / [ath4b4b1](https://swanlab.cn/@jhckevin/news-title-classification/runs/ath4b4b1/chart) |
-| 8 | 11 | 83.20% | 0.6505 | **84.30% (897)** | 10 | 82.30% | 0.7079 | 82.33% (876) | **+1.97 pp** | [sw85ber9](https://swanlab.cn/@jhckevin/news-title-classification/runs/sw85ber9/chart) / [r0rz3ms9](https://swanlab.cn/@jhckevin/news-title-classification/runs/r0rz3ms9/chart) |
-| 9 | 10 | 82.80% | 0.6462 | 84.12% (895) | 9 | 82.10% | 0.7454 | 82.71% (880) | **+1.41 pp** | [eezz51jh](https://swanlab.cn/@jhckevin/news-title-classification/runs/eezz51jh/chart) / [8g2jgjgv](https://swanlab.cn/@jhckevin/news-title-classification/runs/8g2jgjgv/chart) |
+| Seed | Linear Best Ep | Linear Val Acc | Linear Test Loss | Linear Test Acc | FFN Best Ep | FFN Val Acc | FFN Test Loss | FFN Test Acc | 差值 (L - F) |
+| :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| 0 | 10 | 83.60% | 0.6514 | 83.65% (890) | 5 | 82.60% | 0.7934 | 82.14% (874) | **+1.50 pp** |
+| 1 | 5 | 83.30% | 0.6288 | 83.18% (885) | 7 | 82.30% | 0.7679 | 82.24% (875) | **+0.94 pp** |
+| 2 | 5 | 83.10% | 0.6492 | 83.55% (889) | 10 | 82.70% | 0.7300 | 82.99% (883) | **+0.56 pp** |
+| 3 | 9 | 82.90% | 0.6619 | 83.08% (884) | 9 | 81.70% | 0.7565 | 81.58% (868) | **+1.50 pp** |
+| 4 | 11 | 83.00% | 0.6633 | 83.27% (886) | 6 | 81.70% | 0.7617 | 81.86% (871) | **+1.41 pp** |
+| 5 | 8 | 83.00% | 0.6370 | 83.18% (885) | 8 | 82.10% | 0.7262 | 81.95% (872) | **+1.22 pp** |
+| 6 | 11 | 83.20% | 0.6510 | 83.74% (891) | 12 | 81.70% | 0.7102 | 82.42% (877) | **+1.32 pp** |
+| 7 | 10 | 84.20% | 0.6585 | 83.74% (891) | 7 | 82.60% | 0.7397 | 82.24% (875) | **+1.50 pp** |
+| 8 | 11 | 83.20% | 0.6505 | **84.30% (897)** | 10 | 82.30% | 0.7079 | 82.33% (876) | **+1.97 pp** |
+| 9 | 10 | 82.80% | 0.6462 | 84.12% (895) | 9 | 82.10% | 0.7454 | 82.71% (880) | **+1.41 pp** |
 
 #### 统计检验汇总（由 `work/experiment/analyze_multi_seed.py` 与 `verify_predictions.py` 核对）
 

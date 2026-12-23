@@ -4,14 +4,10 @@ work/checkpoint/
 *.pth
 *.bin
 *.safetensors
-
-# 本地数据与日志（仅上传代码、文档与可视化图表）
-data/
-work/dataset/
-work/swanlog/
-work/experiment/swanlab_data/
 *.zip
-*.log
+
+# 本地 SwanLab 运行日志
+work/swanlog/
 
 # Python 与 IDE 缓存
 __pycache__/
