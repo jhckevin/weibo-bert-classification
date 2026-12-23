@@ -1,0 +1,20 @@
+# 模型权重与检查点
+work/checkpoint/
+*.pt
+*.pth
+*.bin
+*.safetensors
+
+# 本地数据与日志（仅上传代码、文档与可视化图表）
+data/
+work/dataset/
+work/swanlog/
+work/experiment/swanlab_data/
+*.zip
+*.log
+
+# Python 与 IDE 缓存
+__pycache__/
+*.py[cod]
+.idea/
+.vscode/
